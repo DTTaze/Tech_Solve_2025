@@ -82,7 +82,7 @@ services:
     ports:
       - "5173:5173"
     environment:
-      - NESTJS_API_URL=http://backend:3030
+      - NEXT_PUBLIC_API_BASE_URL=http://backend:3030
     depends_on:
       - backend
     networks:

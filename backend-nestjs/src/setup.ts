@@ -30,8 +30,8 @@ export function setup(app: INestApplication) {
   const enableCors = configService.get<boolean>(ENV_KEY.ENABLE_CORS);
   if (enableCors) {
     app.enableCors({
-      origin: '*',
-      methods: '*',
+      origin: true,
+      methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
       credentials: true,
     });
   }

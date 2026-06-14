@@ -47,8 +47,17 @@ export const useSocket = () => {
     // Fetch initial notifications immediately upon auth success
     fetchInitialNotifications();
 
-    const socketUrl =
-      process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3030";
+    const getSocketUrl = () => {
+      if (process.env.NEXT_PUBLIC_SOCKET_URL) {
+        return process.env.NEXT_PUBLIC_SOCKET_URL;
+      }
+      if (typeof window !== "undefined") {
+        return `http://${window.location.hostname}:3030`;
+      }
+      return "http://localhost:3030";
+    };
+
+    const socketUrl = getSocketUrl();
 
     const socket = io(socketUrl, {
       auth: { token },
